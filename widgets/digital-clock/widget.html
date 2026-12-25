@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <title>Reloj Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            margin: 0;
+            height: 100%;
+            background: transparent !important;
+            background-color: transparent !important;
+        }
+        :root {
+            --bg: #000000;
+            --text: #ffffff;
+            --radius: 16px;
+            --right-bg: #ff4d00;
+            --right-text: #ffffff;
+            --font: 'Major Mono Display', monospace;
+        }
+        /* La tarjeta ocupa todo el espacio del embed; los textos escalan con su tamaño */
+        .card {
+            container-type: size;
+            width: 100vw;
+            height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            border-radius: var(--radius);
+            overflow: hidden;
+            font-family: var(--font);
+            font-weight: 400;
+            /* En Major Mono Display las mayúsculas se dibujan con formas distintas y más pesadas;
+               en minúscula todo el texto mantiene el mismo trazo fino */
+            text-transform: lowercase;
+        }
+        .inner {
+            box-sizing: border-box;
+            height: 100%;
+            padding: 9cqh 6cqw;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        /* Sin etiquetas: fecha y hora quedan juntas y centradas, con un espacio moderado entre ellas */
+        .inner.no-footer {
+            justify-content: center;
+            gap: 10cqh;
+        }
+        .date {
+            font-size: min(3.8cqw, 7.5cqh);
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .time-row {
+            display: flex;
+            align-items: flex-start;
+            font-size: min(21.5cqw, 40cqh);
+            line-height: 1;
+            white-space: nowrap;
+        }
+        .digit {
+            display: inline-block;
+            width: 1ch;
+            text-align: center;
+        }
+        .colon {
+            position: relative;
+            display: inline-block;
+            width: 0.24em;
+            align-self: stretch;
+        }
+        .colon::before, .colon::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 0.075em;
+            height: 0.075em;
+            border-radius: 50%;
+            background: currentColor;
+            transform: translateX(-50%);
+        }
+        .colon::before { top: 0.37em; }
+        .colon::after  { top: 0.64em; }
+        /* Columna de segundos (y AM/PM). Tamaño = 0.34 de la hora.
+           El margen superior alinea la parte de arriba de los dígitos pequeños con la de los grandes:
+           (1 - 0.34) / 0.34 * 0.203em, donde 0.203 es la distancia entre el borde superior de la línea
+           y la parte superior de los dígitos en Major Mono Display (si cambia la tipografía, recalcular). */
+        .side {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-self: stretch;
+            margin-left: 0.3em;
+            font-size: 0.34em;
+            opacity: 0.85;
+        }
+        .seconds {
+            display: block;
+            margin-top: 0.394em;
+        }
+        /* margin-bottom sube el AM/PM hasta la línea base de la hora */
+        .ampm {
+            font-size: 0.42em;
+            line-height: 1;
+            margin-bottom: 0.6em;
+        }
+        .ampm:empty { display: none; }
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: min(3.2cqw, 6cqh);
+            line-height: 1.2;
+            gap: 4cqw;
+        }
+        .footer.is-empty { display: none; }
+        .left-label {
+            opacity: 0.85;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            min-width: 0;
+        }
+        .right-label {
+            margin-left: auto;
+            padding: 0.3em 0.75em;
+            border-radius: 0.5em;
+            background: var(--right-bg);
+            color: var(--right-text);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 60%;
+        }
+        .left-label:empty, .right-label:empty { display: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="inner" id="inner">
+            <div class="date" id="date">Martes 17</div>
+
+            <div class="time-row" id="time-row">
+                <span class="digit" id="h1">0</span><span class="digit" id="h2">8</span>
+                <span class="colon"></span>
+                <span class="digit" id="m1">2</span><span class="digit" id="m2">6</span>
+                <span class="side">
+                    <span class="seconds"><span class="digit" id="s1">4</span><span class="digit" id="s2">3</span></span>
+                    <span class="ampm" id="ampm"></span>
+                </span>
+            </div>
+
+            <div class="footer" id="footer">
+                <span class="left-label" id="left-label"></span>
+                <span class="right-label" id="right-label"></span>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="./widget.js"></script>
+</body>
+</html>
